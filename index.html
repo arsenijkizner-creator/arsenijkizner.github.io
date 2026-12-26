@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <!-- Makes the page fit on phones -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pixel Development or sth</title>
+  <title>Pixels vs real life</title>
 
   <style>
     body {
       max-width: 600px;
-      margin: 40px auto;   /* auto on the sides puts the page in the middle */
-      padding: 0 20px;
+      margin: 40px auto;   
+      padding: 0 20px;      
       background: #e3f1e4;
       color: #17332c;
       font: 18px/1.6 Verdana, sans-serif;
@@ -22,7 +22,7 @@
   </style>
 </head>
 <body>
-  <h1>Pixal Development or sth</h1>
+  <h1>Pixels vs real life</h1>
   <p>Can a screen pass for a real window?</p>
 
    <h2>The garden</h2>
@@ -52,11 +52,18 @@
   <h2>So, can a screen pass for a window?</h2>
   <button id="showAnswer">Show the answer</button>
   <p id="answer" hidden>Not yet! Squares are easy to hide with enough pixels. But sunshine is hard to beat, and a normal screen stays flat when you move your head.</p>
+ 
+  <footer style="text-align: center; padding: 20px;">
+    <h3>Credits</h3>
+    <p><strong>Web Developer:</strong> Arsenij</p>
+    <p><strong>Graphic Designer:</strong> Lars</p>
+    <p>Thanks for visiting!</p>
+  </footer>
+  <script>
+    // credits at the end.
+    // I am not sure whether Claude should be mentioned (it checked our work at the end)
 
- <script>
-    // Draws the garden into a canvas.
-    // Things that come later are painted on top of the earlier ones.
-    // move = how far your head moved. Near things shift a lot, far things don't.
+    
     function drawGarden(canvas, move = 0) {
       let c = canvas.getContext('2d');
 
@@ -86,11 +93,11 @@
       }
     }
 
-    // Canvas has no simple command for circles, so here is our own.
+    // Canvas has no simple command for circles, so here is my own. (Lars)
     function circle(c, color, x, y, size) {
       c.fillStyle = color;
       c.beginPath();
-      c.arc(x, y, size, 0, Math.PI * 2);   // Math.PI * 2 = once all the way round
+      c.arc(x, y, size, 0, Math.PI * 2);   
       c.fill();
     }
 
@@ -113,8 +120,8 @@
       document.getElementById('pixelsText').textContent = pixels.value + ' pixels from left to right';
     }
 
-    pixels.oninput = showPixels;   // runs every time the slider moves
-    showPixels();                  // and once at the start
+    pixels.oninput = showPixels;   
+    showPixels();                 
 
     // ----- Clue 2: sunshine -----
     let sunGarden = document.getElementById('sunGarden');
@@ -143,7 +150,7 @@
     let head = document.getElementById('head');
 
     function showHead() {
-      // Number() is needed because a slider gives us text.
+     
       drawGarden(document.getElementById('windowGarden'), Number(head.value));
     }
 

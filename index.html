@@ -53,3 +53,111 @@
   <button id="showAnswer">Show the answer</button>
   <p id="answer" hidden>Not yet! Squares are easy to hide with enough pixels. But sunshine is hard to beat, and a normal screen stays flat when you move your head.</p>
 
+
+   <script>
+    // Draws the garden into a canvas.
+    // Things that come later are painted on top of the earlier ones.
+    // move = how far your head moved. Near things shift a lot, far things don't.
+    function drawGarden(canvas, move = 0) {
+      let c = canvas.getContext('2d');
+
+      // sky
+      c.fillStyle = 'skyblue';
+      c.fillRect(0, 0, 400, 250);
+
+      // sun
+      circle(c, 'gold', 330, 45, 22);
+
+      // grass
+      c.fillStyle = 'mediumseagreen';
+      c.fillRect(0, 160, 400, 90);
+
+      // tree
+      c.fillStyle = 'saddlebrown';
+      c.fillRect(70 - move * 0.3, 110, 16, 70);
+      circle(c, 'darkgreen', 78 - move * 0.3, 90, 38);
+
+      // flowers
+      for (let i = 0; i < 5; i = i + 1) {
+        let x = 30 + i * 85 - move;
+        c.fillStyle = 'darkgreen';
+        c.fillRect(x - 2, 215, 4, 35);
+        circle(c, 'hotpink', x, 212, 10);
+        circle(c, 'gold', x, 212, 4);
+      }
+    }
+
+    // Canvas has no simple command for circles, so here is our own.
+    function circle(c, color, x, y, size) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.arc(x, y, size, 0, Math.PI * 2);   // Math.PI * 2 = once all the way round
+      c.fill();
+    }
+
+    drawGarden(document.getElementById('garden'));
+
+    // ----- Clue 1: squares -----
+    let pixelGarden = document.getElementById('pixelGarden');
+    let pixels = document.getElementById('pixels');
+
+    function showPixels() {
+      // A small canvas has few pixels. The CSS makes it big again.
+      pixelGarden.width = pixels.value;
+      pixelGarden.height = pixels.value * 250 / 400;
+
+      // Shrink the drawing so that it fits into the small canvas.
+      let size = pixels.value / 400;
+      pixelGarden.getContext('2d').scale(size, size);
+      drawGarden(pixelGarden);
+
+      document.getElementById('pixelsText').textContent = pixels.value + ' pixels from left to right';
+    }
+
+    pixels.oninput = showPixels;   // runs every time the slider moves
+    showPixels();                  // and once at the start
+
+    // ----- Clue 2: sunshine -----
+    let sunGarden = document.getElementById('sunGarden');
+    let sun = document.getElementById('sun');
+
+    function showSun() {
+      drawGarden(sunGarden);
+
+      // Paint see-through white on top. 0 = invisible, 1 = completely white.
+      let c = sunGarden.getContext('2d');
+      c.globalAlpha = sun.value / 100;
+      c.fillStyle = 'white';
+      c.fillRect(0, 0, 400, 250);
+      c.globalAlpha = 1;   // back to normal for the next drawing
+
+      let text = 'Easy to see';
+      if (sun.value > 40) text = 'Getting hard to see';
+      if (sun.value > 75) text = 'Where did the garden go?';
+      document.getElementById('sunText').textContent = text;
+    }
+
+    sun.oninput = showSun;
+    showSun();
+
+    // ----- Clue 3: move your head -----
+    let head = document.getElementById('head');
+
+    function showHead() {
+      // Number() is needed because a slider gives us text.
+      drawGarden(document.getElementById('windowGarden'), Number(head.value));
+    }
+
+    head.oninput = showHead;
+    showHead();
+
+    // The screen is drawn only once. It doesn't care where your head is.
+    drawGarden(document.getElementById('screenGarden'));
+
+    // ----- The answer -----
+    document.getElementById('showAnswer').onclick = function () {
+      document.getElementById('answer').hidden = false;
+    };
+  </script>
+</body>
+</html>
